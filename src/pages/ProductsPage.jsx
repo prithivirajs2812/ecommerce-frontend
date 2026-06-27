@@ -33,13 +33,12 @@ export default function ProductsPage() {
     const initialCat = searchParams.get('category') || 'All';
 
     const [products, setProducts] = useState(DEMO_PRODUCTS);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
     const [category, setCategory] = useState(initialCat);
     const [sort, setSort] = useState('featured');
 
     useEffect(() => {
-        setLoading(true);
         getProducts()
             .then(r => { if (r.data?.length) setProducts(r.data); })
             .catch(() => { })

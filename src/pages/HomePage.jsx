@@ -137,7 +137,7 @@ export default function HomePage() {
                     <div className="text-center mb-5">
                         <h2 className="section-title">Shop by Category</h2>
                         <div className="gold-divider mx-auto" />
-                        <p className="section-subtitle">Find exactly what you're looking for</p>
+                        <p className="section-subtitle">Find exactly what you&apos;re looking for</p>
                     </div>
                     <Row className="g-3 justify-content-center">
                         {CATEGORIES.map((cat, i) => (

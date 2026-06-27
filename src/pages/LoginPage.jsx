@@ -68,7 +68,7 @@ export default function LoginPage() {
 
 
                             <p className="text-center mt-4" style={{ color: '#64748b', fontSize: '0.9rem' }}>
-                                Don't have an account?{' '}
+                                Don&apos;t have an account?{' '}
                                 <Link to="/register" style={{ color: '#f59e0b', fontWeight: 600, textDecoration: 'none' }}>Register →</Link>
                             </p>
                         </div>
