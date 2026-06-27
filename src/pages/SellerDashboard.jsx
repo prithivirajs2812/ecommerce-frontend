@@ -171,8 +171,8 @@ export default function SellerDashboard() {
                             </thead>
                             <tbody>
                                 {products.length === 0 ? (
-                                    <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>No products yet. Click "Add Product" to get started.</td></tr>
-                                ) : products.map((p, i) => (
+                                    <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>No products yet. Click &quot;Add Product&quot; to get started.</td></tr>
+                                ) : products.map((p) => (
                                     <tr key={p.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', transition: 'background 0.2s' }}
                                         onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
                                         onMouseLeave={e => e.currentTarget.style.background = 'transparent'}

@@ -8,7 +8,9 @@ function loadSession() {
         const token = localStorage.getItem('token');
         const user = localStorage.getItem('user');
         if (token && user) return { token, user: JSON.parse(user) };
-    } catch { }
+    } catch {
+        // Ignore errors during session load
+    }
     return { token: null, user: null };
 }
 
@@ -41,6 +43,7 @@ export function AuthProvider({ children }) {
     );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
     return useContext(AuthContext);
 }
