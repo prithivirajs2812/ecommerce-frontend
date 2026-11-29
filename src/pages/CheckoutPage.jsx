@@ -4,9 +4,8 @@ import { Container, Row, Col, Alert } from 'react-bootstrap';
 import { FiCheckCircle, FiCreditCard, FiMapPin, FiUser } from 'react-icons/fi';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { placeOrder } from '../services/api';
+import api, { placeOrder } from '../services/api';
 import { useRazorpay } from 'react-razorpay';
-import axios from 'axios';
 
 export default function CheckoutPage() {
     const { cartItems, cartTotal, clearCart } = useCart();
@@ -42,12 +41,8 @@ export default function CheckoutPage() {
 
         try {
             // 1. Create Order on Backend
-            const { data } = await axios.post(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'}/payments/create-order`, {
+            const { data } = await api.post('/payments/create-order', {
                 amount: total
-            }, {
-                headers: {
-                    Authorization: `Bearer ${localStorage.getItem('token')}` // assuming token is in localStorage
-                }
             });
 
             // 2. Initialize Razorpay Options

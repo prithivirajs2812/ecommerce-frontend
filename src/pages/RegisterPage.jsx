@@ -22,8 +22,9 @@ export default function RegisterPage() {
         setLoading(true);
         try {
             const { data } = await register({ name: form.name, email: form.email, password: form.password, role: form.role });
-            login({ name: data.name || form.name, email: form.email, role: data.role }, data.token);
-            navigate(data.role === 'SELLER' ? '/seller' : '/');
+            const user = data.user || data;
+            login({ name: user.name || form.name, email: form.email, role: user.role }, data.token);
+            navigate(user.role === 'SELLER' ? '/seller' : '/');
         } catch (err) {
             setError(err.response?.data?.message || 'Registration failed. Please try again.');
         } finally { setLoading(false); }

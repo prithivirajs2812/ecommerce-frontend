@@ -20,8 +20,9 @@ export default function LoginPage() {
         setLoading(true);
         try {
             const { data } = await apiLogin(form);
-            login({ name: data.name, email: form.email, role: data.role }, data.token);
-            navigate(data.role === 'SELLER' ? '/seller' : '/');
+            const user = data.user || data;
+            login({ name: user.name, email: form.email, role: user.role }, data.token);
+            navigate(user.role === 'SELLER' ? '/seller' : '/');
         } catch (err) {
             setError(err.response?.data?.message || 'Invalid email or password.');
         } finally { setLoading(false); }
